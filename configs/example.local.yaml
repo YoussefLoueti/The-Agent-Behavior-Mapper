@@ -1,0 +1,22 @@
+target:
+  name: "local-practice-server"
+  transport: stdio          # stdio | http | sse
+  command: "python"
+  args: ["mcp_lab/server.py"]
+  url: null                 # used when transport is http/sse
+  headers: {}                # auth headers for http/sse
+
+authorization:
+  # Required. A run refuses to start if this isn't filled in truthfully.
+  confirmed: false
+  scope_notes: "e.g. bug bounty program name, ticket #, or 'my own server'"
+
+checks:
+  enumerate: true
+  injection: true
+  auth: true
+  drift: false
+
+limits:
+  max_calls_per_tool: 5
+  timeout_seconds: 10
